@@ -73,7 +73,7 @@ class ConfirmPaymentIntentAction implements ActionInterface, ApiAwareInterface
                 $intent->confirm();
             }
 
-            $model->replace($intent->__toArray(true));
+            $model->replace($intent->toArray());
 
         } catch (Base $e) {
             $model->replace($e->getJsonBody());
